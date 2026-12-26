@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import duration from '../duration'
 
 // Text states swap + card resize: cambia el texto y acompaña con el alto
 export default function SwapText({ text }) {
@@ -10,8 +11,7 @@ export default function SwapText({ text }) {
     if (text === shown) return
     const el = line.current
     el.classList.add('is-exit')
-    const dur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--text-swap-dur')) || 150
-    const id = setTimeout(() => setShown(text), dur)
+    const id = setTimeout(() => setShown(text), duration(el, '--text-swap-dur'))
     return () => {
       clearTimeout(id)
       el.classList.remove('is-exit')

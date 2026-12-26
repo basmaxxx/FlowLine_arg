@@ -1,35 +1,36 @@
 /*
   Transiciones de transitions.dev (Jakub Antalik), skill transitions-dev.
-  Solo las que usa esta página. Los ajustes propios están en App.css.
+  Solo las que usa esta página, con duraciones algo más lentas que las originales. Los ajustes propios están en App.css.
 */
 :root {
   /* Card resize */
-  --resize-dur: 300ms;
+  --resize-dur: 450ms;
   --resize-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Text states swap */
-  --text-swap-dur: 150ms;
+  --text-swap-dur: 220ms;
   --text-swap-translate-y: 4px;
   --text-swap-blur: 2px;
   --text-swap-ease: ease-in-out;
   /* Error state shake */
   --shake-distance: 6px;
   --shake-overshoot: 4px;
-  --shake-dur-a: 80ms;
-  --shake-dur-b: 60ms;
+  --shake-dur-a: 112ms;
+  --shake-dur-b: 84ms;
   --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --revert-dur: 280ms;
+  --revert-dur: 400ms;
   /* Tabs sliding */
-  --tabs-dur: 250ms;
+  --tabs-dur: 380ms;
   --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Texts reveal */
-  --stagger-dur: 500ms;
+  --stagger-dur: 750ms;
+  --stagger-exit: 300ms;
   --stagger-distance: 12px;
-  --stagger-stagger: 40ms;
+  --stagger-stagger: 60ms;
   --stagger-blur: 3px;
   --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Toast */
-  --toast-open: 350ms;
-  --toast-close: 250ms;
+  --toast-open: 500ms;
+  --toast-close: 360ms;
   --toast-distance: 16px;
   --toast-blur: 2px;
   --toast-scale: 0.97;
@@ -37,14 +38,14 @@
   /* Learn more hover */
   --learn-shift: 2px;
   --learn-spread: 8deg;
-  --learn-in: 350ms;
-  --learn-out: 350ms;
+  --learn-in: 500ms;
+  --learn-out: 500ms;
   --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Button press and hover */
-  --press-hover-in: 120ms;
-  --press-hover-out: 200ms;
-  --press-dur: 80ms;
-  --press-release: 150ms;
+  --press-hover-in: 170ms;
+  --press-hover-out: 290ms;
+  --press-dur: 100ms;
+  --press-release: 220ms;
   --press-scale: 0.97;
   --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -150,7 +151,7 @@
   transform: translateY(0);
   filter: blur(0);
   transition:
-    opacity 200ms ease,
+    opacity var(--stagger-exit) ease,
     transform 0s linear,
     filter 0s linear;
   transition-delay: 0s;

@@ -5,6 +5,7 @@ import Logo from './components/Logo'
 import Ribbon from './components/Ribbon'
 import SlidingTabs from './components/SlidingTabs'
 import SwapText from './components/SwapText'
+import duration from './duration'
 import useSeen from './useSeen'
 import {
   EMAIL, FLOWS, INSTAGRAM, PHONE, PHONE_LABEL, PROCESS, SERVICES, TOPICS, whatsapp,
@@ -145,7 +146,7 @@ function Examples() {
     track.current.classList.remove('is-shown')
     track.current.classList.add('is-hiding')
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setShown((now) => ({ index, turn: now.turn + 1 })), 200)
+    timer.current = setTimeout(() => setShown((now) => ({ index, turn: now.turn + 1 })), duration(track.current, '--stagger-exit'))
   }
 
   useLayoutEffect(() => {
