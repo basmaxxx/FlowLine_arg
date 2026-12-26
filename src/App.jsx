@@ -1,232 +1,239 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import logo from './assets/images/logoNuevo.jpeg'
-import fondo1jpg from './assets/images/fondo1jpg.jpg'
-import fondo3 from './assets/images/fondo3.jpg'
-import opcion1 from './assets/images/opcion1.jpg'
-import ContactButtonModal from "./components/ContactButtonModal";
+import Logo from './components/Logo'
+import Ribbon from './components/Ribbon'
+import {
+  EMAIL, FLOWS, INSTAGRAM, PHONE, PHONE_LABEL, PROCESS, SERVICES, TOPICS, whatsapp,
+} from './content'
 
-/* ── Scroll-reveal hook ── */
-function useReveal() {
+const RIBBON_TEXT = 'consulta  →  respuesta  →  presupuesto  →  pedido  →  factura  →  cobro  →  reporte  →  '
+const external = { target: '_blank', rel: 'noreferrer' }
+
+function Hero() {
+  const [tangled, setTangled] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  // La página abre con el nudo y se desenreda sola
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('revealed');
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-}
-
-function App() {
-  useReveal();
+    const id = setTimeout(() => setTangled(false), 650)
+    return () => clearTimeout(id)
+  }, [])
 
   return (
-    <>
-      {/* ═══ HEADER ═══ */}
-      <header className="header">
-        <div className="logo">
-          <img className="realLogo" src={logoNuevo} alt="logo Flow Line" />
-        </div>
-        <ContactButtonModal />
+    <section className="hero" id="inicio">
+      <header className="nav">
+        <a href="#inicio" className="nav-logo"><Logo /></a>
+        <nav aria-label="Secciones">
+          <a href="#ejemplos">Ejemplos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#proceso">Cómo trabajamos</a>
+        </nav>
+        <a className="button" href="#contacto">Hablemos</a>
       </header>
 
-      {/* ═══ HERO ═══ */}
-      <section className="panel1Wrap reveal">
-        <div className="panel1ImgWrap">
-          <img className="fotoPanel1" src={opcion1} alt="textura fluida" />
-          <div className="panel1Overlay" />
-        </div>
-        <div className="panel1box">
-          <h1 className="pd heroTitle">Flow Line</h1>
-          <h2 className="inter heroSub">Automatice procesos</h2>
-        </div>
-      </section>
+      <h1>Tu empresa, sin nudos.</h1>
 
-      <div className="paraLinea reveal">
-        <hr className="divider" />
-      </div>
-
-      {/* ═══ SOLUCIONES ═══ */}
-      <section className="info reveal">
-        <h3 className="pd subtitulos">Soluciones a medida para fugas de eficiencia</h3>
-        <p className="inter texto1">
-          Diseñamos e implementamos sistemas de automatización que optimizan la
-          gestión comercial y administrativa de tu empresa. Convertimos procesos
-          manuales en flujos inteligentes que aumentan productividad, reducen
-          fricción operativa y mejoran la experiencia del cliente.
+      <div className={`stage ${tangled ? 'is-tangled' : ''}`}>
+        <Ribbon
+          className="stage-ribbon" shape="logo" tangled={tangled} text={RIBBON_TEXT}
+          ground="#6aa0f4" light="#ffffff" shade="#cfe0fd"
+        />
+        <p className="stage-left">
+          Automatizamos la gestión comercial y administrativa. Lo que hoy se carga, se copia y se
+          contesta a mano, pasa a fluir solo.
         </p>
-      </section>
-
-      <div className="paraLinea reveal">
-        <hr className="divider" />
+        <div className="stage-right">
+          <a className="button big" href={whatsapp('Hola Flow Line, quiero automatizar procesos en mi empresa.')} {...external}>
+            Escribinos por WhatsApp
+          </a>
+          <a className="text-link" href="#ejemplos">Ver cómo funciona</a>
+        </div>
+        <div className="switch" role="group" aria-label="Comparar procesos">
+          <button type="button" aria-pressed={tangled} onClick={() => setTangled(true)}>A mano</button>
+          <button type="button" aria-pressed={!tangled} onClick={() => setTangled(false)}>Con Flow Line</button>
+        </div>
       </div>
-
-      {/* ═══ ¿TE SUENA FAMILIAR? ═══ */}
-      <section className="familiar">
-        <div className="panel2wrap reveal">
-          <h3 className="pd tefamiliar">¿Te suena familiar?</h3>
-        </div>
-
-        <div className="panel2Box reveal">
-          <img className="textura2" src={fondo1jpg} alt="textura2" />
-
-          <div className="familiar-panel">
-            <div className="pain-grid">
-              <article className="pain-card reveal" style={{ '--delay': '0s' }}>
-                <h4 className="pd problemas">Errores Humanos</h4>
-                <p className="inter">
-                  Errores humanos en la carga manual de datos que afectan la
-                  gestión contable y administrativa.
-                </p>
-              </article>
-
-              <article className="pain-card reveal" style={{ '--delay': '0.12s' }}>
-                <h4 className="pd problemas">Pérdida de Leads</h4>
-                <p className="inter">
-                  Pérdida de leads debido a consultas recibidas fuera del horario
-                  laboral o en días en los que el negocio permanece cerrado.
-                </p>
-              </article>
-
-              <article className="pain-card reveal" style={{ '--delay': '0.24s' }}>
-                <h4 className="pd problemas">Ineficiencias</h4>
-                <p className="inter">
-                  Ineficiencias en el uso del tiempo operativo, destinado a la
-                  ejecución de tareas repetitivas y de bajo valor agregado.
-                </p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ TRANSFORMAMOS ═══ */}
-      <div className="transformamos reveal">
-        <p className="inter">
-          Transformamos procesos comerciales y administrativos en sistemas
-          automatizados, eficientes y ágiles. Diseñamos soluciones a medida que
-          optimizan la gestión de leads, reducen errores en la carga de datos y
-          fortalecen el control contable y operativo, mejorando la productividad,
-          reduciendo costos y aportando trazabilidad y velocidad a la información
-          clave del negocio.
-        </p>
-      </div>
-
-      <div className="paraLinea reveal">
-        <hr className="divider" />
-      </div>
-
-      {/* ═══ MODUS OPERANDI ═══ */}
-      <section className="modus">
-        <h3 className="pd reveal">Modus Operandi</h3>
-        <div className="modus-grid">
-          <div className="modus-item reveal" style={{ '--delay': '0s' }}>
-            <span className="modus-num">01</span>
-            <h4 className="inter letraModus">
-              Análisis integral de las tareas manuales actuales para identificar,
-              evaluar y automatizar los procesos con mayor impacto operativo.
-            </h4>
-          </div>
-          <div className="modus-item reveal" style={{ '--delay': '0.12s' }}>
-            <span className="modus-num">02</span>
-            <h4 className="inter letraModus">
-              Desarrollo, implementación y optimización de soluciones a medida,
-              alineadas con las necesidades operativas específicas de cada negocio.
-            </h4>
-          </div>
-          <div className="modus-item reveal" style={{ '--delay': '0.24s' }}>
-            <span className="modus-num">03</span>
-            <h4 className="inter">
-              Mantenimiento constante con corrección de bugs y ajustes por cambios
-              o nuevas necesidades operativas.
-            </h4>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ FOOTER ═══ */}
-      <footer className="site-footer reveal">
-        <img className="footer-bg" src={fondo3} alt="" aria-hidden="true" />
-
-        <div className="footer-inner">
-
-          {/* TOP */}
-          <div className="footer-top">
-            <div className="footer-brand">
-              <img className="footer-logo-img" src={logo} alt="Flow Line" />
-              <p className="footer-tagline inter">Automatice procesos</p>
-            </div>
-
-            <div className="footer-cta">
-              <p className="inter footer-cta-text">
-                ¿Listo para eliminar las ineficiencias de su empresa? Hablemos.
-              </p>
-              <ContactButtonModal />
-            </div>
-          </div>
-
-          {/* SERVICIOS */}
-          <div className="footer-services">
-            <p className="footer-col-label inter">Servicios</p>
-            <ul className="footer-services-list">
-              {[
-                'Gestión y seguimiento de leads',
-                'Automatización de data entry',
-                'Automatización de reportes',
-                'Integración de sistemas',
-                'Flujos de trabajo inteligentes',
-                'Control contable y operativo',
-              ].map((s) => (
-                <li key={s}>
-                  <span className="service-dot" />
-                  <span className="inter">{s}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* BOTTOM */}
-          <div className="footer-bottom">
-            <p className="inter footer-copy">
-              © 2026 Flow Line. Todos los derechos reservados. · Hecho en Argentina 🇦🇷
-            </p>
-
-            <div className="footer-socials">
-              {/* Instagram */}
-              <a href="https://www.instagram.com/flowline_arg/" className="social-link" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              {/* WhatsApp */}
-              <a href="https://wa.me/5491141459797" className="social-link" aria-label="WhatsApp" target="_blank" rel="noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
-                </svg>
-              </a>
-            </div>
-{/*
-            <div className="footer-legal">
-              <a href="#" className="inter">Política de privacidad</a>
-              <a href="#" className="inter">Términos de uso</a>
-            </div>
-            */ }
-          </div>
-        </div>
-      </footer>
-    </>
-  );
+    </section>
+  )
 }
 
-export default App;
+function Pains() {
+  return (
+    <section className="pains">
+      <h2>¿Te suena familiar?</h2>
+
+      <article className="pain pain-typo">
+        <div className="sheet" aria-hidden="true">
+          <div><span>Papelera Sur</span><span>$ 92.300</span></div>
+          <div><span>Transporte Díaz</span><span>$ 61.750</span></div>
+          <div className="wrong"><span>Insumos Norte</span><span>$ 1<b>48</b>.500</span></div>
+          <div><span>Imprenta Roca</span><span>$ 37.900</span></div>
+          <p>Era $ 184.500</p>
+        </div>
+        <h3>Errores al cargar datos</h3>
+        <p>Dos números invertidos en una planilla, y la contabilidad deja de cerrar.</p>
+      </article>
+
+      <article className="pain pain-lead">
+        <div className="chat" aria-hidden="true">
+          <time>23:47</time>
+          <p>Hola! Tienen stock para mañana?</p>
+          <time>09:12</time>
+          <p>Ya compré en otro lado, gracias</p>
+        </div>
+        <h3>Leads que se enfrían</h3>
+        <p>La consulta llegó con el negocio cerrado. Cuando alguien la vio, ya era tarde.</p>
+      </article>
+
+      <article className="pain pain-repeat">
+        <div className="loop-words" aria-hidden="true">
+          <div>{Array.from({ length: 8 }, (_, i) => <span key={i}>copiar, pegar, </span>)}</div>
+        </div>
+        <div className="pain-repeat-text">
+          <h3>Horas en lo mismo de siempre</h3>
+          <p>Tareas repetitivas que ocupan el tiempo de gente que podría estar haciendo algo mejor.</p>
+        </div>
+      </article>
+    </section>
+  )
+}
+
+function Step({ step }) {
+  return (
+    <li className={`step step-${step.kind}`}>
+      <time>{step.time}</time>
+      <h3>{step.title}</h3>
+      {step.rows ? (
+        <dl>{step.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      ) : <p>{step.body}</p>}
+    </li>
+  )
+}
+
+function Examples() {
+  const [active, setActive] = useState(0)
+  const flow = FLOWS[active]
+
+  return (
+    <section className="examples" id="ejemplos">
+      <div className="examples-head">
+        <h2>Mirá cómo fluye</h2>
+        <div className="tabs" role="group" aria-label="Elegí un ejemplo">
+          {FLOWS.map((f, i) => (
+            <button key={f.id} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
+              {f.tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="track" key={flow.id} aria-live="polite">
+        <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M-150 45C-50 -10 50 -10 150 45S350 100 450 45S650 -10 750 45S950 100 1050 45S1250 -10 1350 45" />
+        </svg>
+        <ol>{flow.steps.map((s) => <Step key={s.title} step={s} />)}</ol>
+      </div>
+      <p className="fine">Ejemplos ilustrativos. Cada flujo se arma según cómo trabaja tu empresa.</p>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section className="services" id="servicios">
+      <h2>Qué automatizamos</h2>
+      <ul>
+        {SERVICES.map(([name, detail]) => (
+          <li key={name}><h3>{name}</h3><p>{detail}</p></li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Process() {
+  return (
+    <section className="process" id="proceso">
+      <h2>Cómo trabajamos</h2>
+      <Ribbon className="process-ribbon" shape="process" ground="#ffffff" light="#7fb0fa" shade="#4a83e0" />
+      <ol>
+        {PROCESS.map(([name, detail]) => <li key={name}><h3>{name}</h3><p>{detail}</p></li>)}
+      </ol>
+    </section>
+  )
+}
+
+function Contact() {
+  const [picked, setPicked] = useState([TOPICS[0]])
+  const toggle = (t) => setPicked((now) => (now.includes(t) ? now.filter((x) => x !== t) : [...now, t]))
+  const list = picked.length > 1
+    ? `${picked.slice(0, -1).join(', ')} y ${picked.at(-1)}`
+    : picked[0]
+  const message = list
+    ? `Hola Flow Line, quiero desatar esto en mi empresa: ${list}. ¿Lo charlamos?`
+    : 'Hola Flow Line, quiero automatizar procesos en mi empresa. ¿Lo charlamos?'
+
+  return (
+    <section className="contact" id="contacto">
+      <Ribbon
+        className="contact-ribbon" shape="loop" text="hablemos  →  hablemos  →  "
+        ground="#121a24" light="#84b2fa" shade="#4f86e2"
+      />
+      <div className="contact-grid">
+        <div>
+          <h2>¿Qué nudo querés desatar?</h2>
+          <div className="topics" role="group" aria-label="Elegí uno o más temas">
+            {TOPICS.map((t) => (
+              <button key={t} type="button" aria-pressed={picked.includes(t)} onClick={() => toggle(t)}>{t}</button>
+            ))}
+          </div>
+        </div>
+        <div className="composer">
+          <p className="bubble" aria-live="polite">{message}</p>
+          <a className="button big light" href={whatsapp(message)} {...external}>Enviar por WhatsApp</a>
+          <ul className="ways">
+            <li><a href={`tel:+${PHONE}`}>{PHONE_LABEL}</a></li>
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          </ul>
+        </div>
+      </div>
+      <footer>
+        <Logo />
+        <p>© 2026 Flow Line. Hecho en Argentina.</p>
+        <a href={INSTAGRAM} {...external}>Instagram</a>
+        <a href={whatsapp()} {...external}>WhatsApp</a>
+      </footer>
+    </section>
+  )
+}
+
+export default function App() {
+  const main = useRef(null)
+  const [floating, setFloating] = useState(false)
+
+  // El botón flotante aparece entre el inicio y el contacto
+  useEffect(() => {
+    const seen = new Set()
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
+      setFloating(seen.size === 0)
+    })
+    main.current.querySelectorAll('.hero, .contact').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <main ref={main}>
+      <Hero />
+      <Pains />
+      <Examples />
+      <Services />
+      <Process />
+      <Contact />
+      <a className={`button floating ${floating ? 'is-on' : ''}`} href="#contacto" tabIndex={floating ? 0 : -1} aria-hidden={!floating}>
+        Hablemos
+      </a>
+    </main>
+  )
+}

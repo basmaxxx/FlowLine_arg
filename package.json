@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/funnel-display": "^6.0.0",
+    "@fontsource-variable/funnel-sans": "^6.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
