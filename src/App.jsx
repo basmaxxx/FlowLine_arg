@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import './transitions.css'
 import './App.css'
 import Logo from './components/Logo'
 import Ribbon from './components/Ribbon'
+import SlidingTabs from './components/SlidingTabs'
+import SwapText from './components/SwapText'
+import useSeen from './useSeen'
 import {
   EMAIL, FLOWS, INSTAGRAM, PHONE, PHONE_LABEL, PROCESS, SERVICES, TOPICS, whatsapp,
 } from './content'
@@ -29,58 +33,75 @@ function Hero() {
           <a href="#servicios">Servicios</a>
           <a href="#proceso">Cómo trabajamos</a>
         </nav>
-        <a className="button" href="#contacto">Hablemos</a>
+        <a className="button t-press" href="#contacto">Hablemos</a>
       </header>
 
       <h1>Tu empresa, sin nudos.</h1>
 
-      <div className={`stage ${tangled ? 'is-tangled' : ''}`}>
+      <div className={`stage t-stagger ${tangled ? 'is-tangled' : 'is-shown'}`}>
         <Ribbon
           className="stage-ribbon" shape="logo" tangled={tangled} text={RIBBON_TEXT}
           ground="#6aa0f4" light="#ffffff" shade="#cfe0fd"
         />
         <p className="stage-left">
-          Automatizamos la gestión comercial y administrativa. Lo que hoy se carga, se copia y se
-          contesta a mano, pasa a fluir solo.
+          <span className="t-stagger-line">
+            Automatizamos la gestión comercial y administrativa. Lo que hoy se carga, se copia y se
+            contesta a mano, pasa a fluir solo.
+          </span>
         </p>
         <div className="stage-right">
-          <a className="button big" href={whatsapp('Hola Flow Line, quiero automatizar procesos en mi empresa.')} {...external}>
-            Escribinos por WhatsApp
-          </a>
-          <a className="text-link" href="#ejemplos">Ver cómo funciona</a>
+          <span className="t-stagger-line" style={{ '--line': 1 }}>
+            <a className="button big t-press" href={whatsapp('Hola Flow Line, quiero automatizar procesos en mi empresa.')} {...external}>
+              Escribinos por WhatsApp
+            </a>
+          </span>
+          <span className="t-stagger-line" style={{ '--line': 2 }}>
+            <a className="text-link t-learn" href="#ejemplos">
+              Ver cómo funciona
+              <span className="t-learn-chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16">
+                  <path className="t-learn-arm t-learn-arm-top" d="M6 4L10 8" />
+                  <path className="t-learn-arm t-learn-arm-bot" d="M10 8L6 12" />
+                </svg>
+              </span>
+            </a>
+          </span>
         </div>
-        <div className="switch" role="group" aria-label="Comparar procesos">
-          <button type="button" aria-pressed={tangled} onClick={() => setTangled(true)}>A mano</button>
-          <button type="button" aria-pressed={!tangled} onClick={() => setTangled(false)}>Con Flow Line</button>
-        </div>
+        <SlidingTabs
+          className="switch" label="Comparar procesos" options={['A mano', 'Con Flow Line']}
+          value={tangled ? 0 : 1} onChange={(i) => setTangled(i === 0)}
+        />
       </div>
     </section>
   )
 }
 
 function Pains() {
+  const [sheet, sheetSeen] = useSeen()
+  const [chat, chatSeen] = useSeen()
+
   return (
     <section className="pains">
       <h2>¿Te suena familiar?</h2>
 
       <article className="pain pain-typo">
-        <div className="sheet" aria-hidden="true">
+        <div className={`sheet t-input-wrap ${sheetSeen ? 'is-error' : ''}`} aria-hidden="true" ref={sheet}>
           <div><span>Papelera Sur</span><span>$ 92.300</span></div>
           <div><span>Transporte Díaz</span><span>$ 61.750</span></div>
-          <div className="wrong"><span>Insumos Norte</span><span>$ 1<b>48</b>.500</span></div>
+          <div className="wrong"><span>Insumos Norte</span><span className={`t-input ${sheetSeen ? 'is-shaking' : ''}`}>$ 1<b>48</b>.500</span></div>
           <div><span>Imprenta Roca</span><span>$ 37.900</span></div>
-          <p>Era $ 184.500</p>
+          <p className="t-error-msg">Era $ 184.500</p>
         </div>
         <h3>Errores al cargar datos</h3>
         <p>Dos números invertidos en una planilla, y la contabilidad deja de cerrar.</p>
       </article>
 
       <article className="pain pain-lead">
-        <div className="chat" aria-hidden="true">
-          <time>23:47</time>
-          <p>Hola! Tienen stock para mañana?</p>
-          <time>09:12</time>
-          <p>Ya compré en otro lado, gracias</p>
+        <div className={`chat t-stagger ${chatSeen ? 'is-shown' : ''}`} aria-hidden="true" ref={chat}>
+          <time className="t-stagger-line">23:47</time>
+          <p className="t-stagger-line" style={{ '--line': 1 }}>Hola! Tienen stock para mañana?</p>
+          <time className="t-stagger-line" style={{ '--line': 4 }}>09:12</time>
+          <p className="t-stagger-line" style={{ '--line': 5 }}>Ya compré en otro lado, gracias</p>
         </div>
         <h3>Leads que se enfrían</h3>
         <p>La consulta llegó con el negocio cerrado. Cuando alguien la vio, ya era tarde.</p>
@@ -99,9 +120,9 @@ function Pains() {
   )
 }
 
-function Step({ step }) {
+function Step({ step, line }) {
   return (
-    <li className={`step step-${step.kind}`}>
+    <li className={`step step-${step.kind} t-stagger-line`} style={{ '--line': line }}>
       <time>{step.time}</time>
       <h3>{step.title}</h3>
       {step.rows ? (
@@ -113,26 +134,47 @@ function Step({ step }) {
 
 function Examples() {
   const [active, setActive] = useState(0)
-  const flow = FLOWS[active]
+  const [shown, setShown] = useState({ index: 0, turn: 0 })
+  const [track, seen] = useSeen()
+  const timer = useRef(0)
+
+  // Sale el flujo anterior y recién entonces entra el nuevo
+  function pick(index) {
+    if (index === active) return
+    setActive(index)
+    track.current.classList.remove('is-shown')
+    track.current.classList.add('is-hiding')
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setShown((now) => ({ index, turn: now.turn + 1 })), 200)
+  }
+
+  useLayoutEffect(() => {
+    if (!seen) return
+    const { classList } = track.current
+    classList.remove('is-shown', 'is-hiding')
+    void track.current.offsetHeight
+    classList.add('is-shown')
+  }, [shown, seen, track])
+
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   return (
     <section className="examples" id="ejemplos">
       <div className="examples-head">
         <h2>Mirá cómo fluye</h2>
-        <div className="tabs" role="group" aria-label="Elegí un ejemplo">
-          {FLOWS.map((f, i) => (
-            <button key={f.id} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
-              {f.tab}
-            </button>
-          ))}
-        </div>
+        <SlidingTabs
+          className="tabs" label="Elegí un ejemplo" options={FLOWS.map((f) => f.tab)}
+          value={active} onChange={pick}
+        />
       </div>
 
-      <div className="track" key={flow.id} aria-live="polite">
-        <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <div className="track t-stagger" aria-live="polite" ref={track}>
+        <svg key={`linea-${shown.turn}`} viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
           <path pathLength="1" d="M-150 45C-50 -10 50 -10 150 45S350 100 450 45S650 -10 750 45S950 100 1050 45S1250 -10 1350 45" />
         </svg>
-        <ol>{flow.steps.map((s) => <Step key={s.title} step={s} />)}</ol>
+        <ol key={`pasos-${shown.turn}`}>
+          {FLOWS[shown.index].steps.map((s, i) => <Step key={s.title} step={s} line={i} />)}
+        </ol>
       </div>
       <p className="fine">Ejemplos ilustrativos. Cada flujo se arma según cómo trabaja tu empresa.</p>
     </section>
@@ -185,13 +227,13 @@ function Contact() {
           <h2>¿Qué nudo querés desatar?</h2>
           <div className="topics" role="group" aria-label="Elegí uno o más temas">
             {TOPICS.map((t) => (
-              <button key={t} type="button" aria-pressed={picked.includes(t)} onClick={() => toggle(t)}>{t}</button>
+              <button key={t} className="t-press" type="button" aria-pressed={picked.includes(t)} onClick={() => toggle(t)}>{t}</button>
             ))}
           </div>
         </div>
         <div className="composer">
-          <p className="bubble" aria-live="polite">{message}</p>
-          <a className="button big light" href={whatsapp(message)} {...external}>Enviar por WhatsApp</a>
+          <p className="bubble" aria-live="polite"><SwapText text={message} /></p>
+          <a className="button big light t-press" href={whatsapp(message)} {...external}>Enviar por WhatsApp</a>
           <ul className="ways">
             <li><a href={`tel:+${PHONE}`}>{PHONE_LABEL}</a></li>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
@@ -231,9 +273,9 @@ export default function App() {
       <Services />
       <Process />
       <Contact />
-      <a className={`button floating ${floating ? 'is-on' : ''}`} href="#contacto" tabIndex={floating ? 0 : -1} aria-hidden={!floating}>
-        Hablemos
-      </a>
+      <div className={`floating t-toast ${floating ? 'is-open' : ''}`} inert={!floating}>
+        <a className="button t-press" href="#contacto">Hablemos</a>
+      </div>
     </main>
   )
 }
