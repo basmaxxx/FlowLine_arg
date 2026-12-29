@@ -11,13 +11,6 @@
   --text-swap-translate-y: 4px;
   --text-swap-blur: 2px;
   --text-swap-ease: ease-in-out;
-  /* Error state shake */
-  --shake-distance: 6px;
-  --shake-overshoot: 4px;
-  --shake-dur-a: 112ms;
-  --shake-dur-b: 84ms;
-  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --revert-dur: 400ms;
   /* Tabs sliding */
   --tabs-dur: 380ms;
   --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -28,13 +21,6 @@
   --stagger-stagger: 60ms;
   --stagger-blur: 3px;
   --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Toast */
-  --toast-open: 500ms;
-  --toast-close: 360ms;
-  --toast-distance: 16px;
-  --toast-blur: 2px;
-  --toast-scale: 0.97;
-  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Learn more hover */
   --learn-shift: 2px;
   --learn-spread: 8deg;
@@ -80,34 +66,6 @@
   filter: blur(var(--text-swap-blur));
   opacity: 0;
   transition: none;
-}
-
-/* ── Error state shake ── */
-.t-error-msg {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity    var(--revert-dur, 280ms) ease-out,
-    visibility 0s linear var(--revert-dur, 280ms);
-}
-.t-input-wrap.is-error .t-error-msg {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity    var(--revert-dur, 280ms) ease-out,
-    visibility 0s linear 0s;
-}
-.t-input.is-shaking {
-  animation: t-input-shake calc(
-      var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2
-    ) linear;
-}
-@keyframes t-input-shake {
-  0%      { transform: translateX(0);                                 animation-timing-function: var(--shake-ease); }
-  28.57%  { transform: translateX(var(--shake-distance));             animation-timing-function: var(--shake-ease); }
-  57.14%  { transform: translateX(calc(var(--shake-distance) * -1)); animation-timing-function: var(--shake-ease); }
-  78.57%  { transform: translateX(var(--shake-overshoot));            animation-timing-function: var(--shake-ease); }
-  100%    { transform: translateX(0); }
 }
 
 /* ── Tabs sliding ── (el estado activo se lee de aria-pressed) */
@@ -157,27 +115,6 @@
   transition-delay: 0s;
 }
 
-/* ── Toast ── */
-.t-toast {
-  opacity: 0;
-  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
-  filter: blur(var(--toast-blur));
-  will-change: transform, opacity, filter;
-  transition:
-    opacity var(--toast-close) var(--toast-ease),
-    transform var(--toast-close) var(--toast-ease),
-    filter var(--toast-close) var(--toast-ease);
-}
-.t-toast.is-open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-  transition:
-    opacity var(--toast-open) var(--toast-ease),
-    transform var(--toast-open) var(--toast-ease),
-    filter var(--toast-open) var(--toast-ease);
-}
-
 /* ── Learn more hover ── */
 .t-learn-chevron {
   display: inline-flex;
@@ -214,8 +151,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-resize, .t-text-swap, .t-tabs-pill, .t-stagger-line, .t-toast,
+  .t-resize, .t-text-swap, .t-tabs-pill, .t-stagger-line,
   .t-learn-chevron, .t-learn-arm { transition: none !important; }
-  .t-input { animation: none !important; transform: none !important; }
   .t-press:active { scale: none; }
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 /*
   La cinta de Flow Line.
-  Cada forma es una lista de puntos [x, y, ancho] que se suaviza con una spline.
+  Es una lista de puntos [x, y, ancho] que se suaviza con una spline.
   `tangled` la lleva a un nudo; al soltarla se desenreda de punta a punta.
 */
 
@@ -44,53 +44,13 @@ function smooth(points, rounds) {
   return now
 }
 
-const SHAPES = {
-  logo(w, h) {
-    const pad = Math.max(24, w * 0.035)
-    const sx = (w - pad * 2) / 723
-    const sy = Math.min((h - pad * 1.6) / 276, sx * 1.5)
-    const oy = (h - 276 * sy) / 2
-    const k = Math.min(sx, sy) * (w < 700 ? 1.5 : 1.08)
-    return smooth(spline(LOGO.map(([x, y, r]) => [pad + (x - 17) * sx, oy + (y - 24) * sy, r * k])), 120)
-  },
-
-  // Entra por la izquierda, da una vuelta y sale por la derecha
-  loop(w, h) {
-    const r = Math.min(w * 0.05, 62)
-    return smooth(spline([
-      [-0.08, 0.3], [0.06, 0.62], [0.24, 0.8], [0.44, 0.62], [0.56, 0.3], [0.5, 0.1],
-      [0.41, 0.26], [0.48, 0.62], [0.66, 0.8], [0.85, 0.58], [1.08, 0.2],
-    ].map(([x, y]) => [x * w, y * h, r])), 120)
-  },
-
-  // Nudo → onda → infinito: los tres momentos del trabajo
-  process(w, h) {
-    const r = Math.max(7, Math.min(w * 0.014, 18))
-    const pts = [[-0.04 * w, h * 0.5, r]]
-    for (let i = 0; i <= 26; i++) {
-      const t = i / 26
-      pts.push([
-        w * (0.05 + 0.17 * t + 0.055 * Math.sin(t * TAU * 4.05)),
-        h * (0.5 + 0.36 * Math.sin(t * TAU * 3.1 + 0.6)),
-        r,
-      ])
-    }
-    for (let i = 0; i < 14; i++) {
-      const t = i / 14
-      pts.push([w * (0.285 + 0.515 * t), h * (0.5 - 0.3 * Math.cos((1 - t) * TAU * 1.5)), r])
-    }
-    // Entra al infinito por arriba del lazo izquierdo y da la vuelta completa
-    for (let i = 0; i <= 22; i++) {
-      const a = -2.2 + (i / 22) * (TAU - 0.4)
-      const d = 1 + Math.sin(a) ** 2
-      pts.push([
-        w * 0.845 + (w * 0.125 * Math.cos(a)) / d,
-        h * 0.5 - (h * 1.05 * Math.sin(a) * Math.cos(a)) / d,
-        r * Math.min(1, (22 - i) / 5),
-      ])
-    }
-    return smooth(spline(pts), 14)
-  },
+function logo(w, h) {
+  const pad = Math.max(12, w * 0.035)
+  const sx = (w - pad * 2) / 723
+  const sy = Math.min((h - pad * 1.6) / 276, sx * 1.5)
+  const oy = (h - 276 * sy) / 2
+  const k = Math.min(sx, sy) * (w < 480 ? 1.5 : 1.2)
+  return smooth(spline(LOGO.map(([x, y, r]) => [pad + (x - 17) * sx, oy + (y - 24) * sy, r * k])), 120)
 }
 
 function knot(w, h) {
@@ -111,7 +71,7 @@ const clamp = (t) => Math.max(0, Math.min(1, t))
 const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
 
 export default function Ribbon({
-  shape = 'logo', tangled = false, text = '', ground, light, shade, ink = '#121a24', className = '',
+  tangled = false, text = '', ground, light, shade, ink = '#121a24', className = '',
 }) {
   const ref = useRef(null)
   const target = useRef(tangled ? 0 : 1)
@@ -142,7 +102,7 @@ export default function Ribbon({
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      tidy = SHAPES[shape](w, h)
+      tidy = logo(w, h)
       messy = knot(w, h)
       size = Math.max(...tidy.map((q) => q[2])) * 0.5
       ctx.font = `600 ${size}px "Funnel Display Variable", sans-serif`
@@ -311,7 +271,7 @@ export default function Ribbon({
       window.removeEventListener('pointermove', move)
       wake.current = () => {}
     }
-  }, [shape, text, ground, light, shade, ink])
+  }, [text, ground, light, shade, ink])
 
   return <canvas ref={ref} className={className} aria-hidden="true" />
 }

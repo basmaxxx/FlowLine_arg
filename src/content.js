@@ -52,9 +52,9 @@ export const SERVICES = [
 ]
 
 export const PROCESS = [
-  ['Encontramos el nudo', 'Analizamos tus tareas manuales e identificamos qué conviene automatizar primero, por impacto en la operación.'],
-  ['Tiramos del hilo', 'Desarrollamos e implementamos una solución a medida, pensada para cómo trabaja tu negocio.'],
-  ['Lo mantenemos fluyendo', 'Corregimos errores y ajustamos el sistema cuando cambian tus necesidades.'],
+  ['Diagnóstico', 'Analizamos tus tareas manuales e identificamos qué conviene automatizar primero, por impacto en la operación.'],
+  ['Implementación', 'Desarrollamos e implementamos una solución a medida, pensada para cómo trabaja tu negocio.'],
+  ['Soporte', 'Corregimos errores y ajustamos el sistema cuando cambian tus necesidades.'],
 ]
 
 export const TOPICS = [

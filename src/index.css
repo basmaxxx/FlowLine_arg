@@ -4,20 +4,24 @@
 :root {
   color-scheme: light;
   --blue: #6aa0f4;
-  --pale: #dfeafd;
+  --blue-deep: #2a5fc0;
+  --pale: #f3f6fb;
+  --rule: #dbe2ec;
+  --slate: #4d5b6d;
   --ink: #121a24;
   --ink-soft: #1d2836;
   --mist: #b4c3d8;
-  --alert: #ff5a3c;
+  --alert: #c8371d;
   --display: 'Funnel Display Variable', system-ui, sans-serif;
-  --gutter: max(clamp(18px, 3.4vw, 56px), env(safe-area-inset-left), env(safe-area-inset-right));
-  --gap: clamp(72px, 10vw, 152px);
+  /* El contenido no pasa de 1240px */
+  --gutter: max(clamp(18px, 3.4vw, 56px), 50% - 620px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --gap: clamp(64px, 7.5vw, 112px);
   --out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
