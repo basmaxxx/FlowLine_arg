@@ -13,18 +13,64 @@ import {
 
 const RIBBON_TEXT = 'consulta  →  respuesta  →  presupuesto  →  pedido  →  factura  →  cobro  →  reporte  →  '
 const WEEK = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes']
+const SECTIONS = [['ejemplos', 'Ejemplos'], ['servicios', 'Servicios'], ['proceso', 'Cómo trabajamos']]
 const external = { target: '_blank', rel: 'noreferrer' }
 
 function Header() {
+  const [menu, setMenu] = useState('closed')
+  const header = useRef(null)
+  const trigger = useRef(null)
+  const open = menu === 'open'
+  const close = () => setMenu((now) => (now === 'open' ? 'closing' : now))
+
+  // Termina de achicarse antes de volver al estado de reposo
+  useEffect(() => {
+    if (menu !== 'closing') return
+    const id = setTimeout(() => setMenu('closed'), duration(header.current, '--dropdown-close-dur'))
+    return () => clearTimeout(id)
+  }, [menu])
+
+  // Se cierra con Escape o al tocar afuera
+  useEffect(() => {
+    if (!open) return
+    const key = (e) => {
+      if (e.key !== 'Escape') return
+      close()
+      trigger.current.focus()
+    }
+    const press = (e) => { if (!header.current.contains(e.target)) close() }
+    document.addEventListener('keydown', key)
+    document.addEventListener('pointerdown', press)
+    return () => {
+      document.removeEventListener('keydown', key)
+      document.removeEventListener('pointerdown', press)
+    }
+  }, [open])
+
+  const links = SECTIONS.map(([id, name]) => <a key={id} href={`#${id}`} onClick={close}>{name}</a>)
+
   return (
-    <header className="nav">
-      <a href="#inicio" className="nav-logo"><Logo /></a>
-      <nav aria-label="Secciones">
-        <a href="#ejemplos">Ejemplos</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a>
+    <header className="nav" ref={header}>
+      <a href="#inicio" className="nav-logo" onClick={close}><Logo /></a>
+      <nav className="nav-links" aria-label="Secciones">{links}</nav>
+      <div className="nav-actions">
+        <a className="button t-press" href="#contacto" onClick={close}>Hablemos</a>
+        <button
+          className="menu-button t-press" type="button" aria-label="Menú" aria-expanded={open}
+          aria-controls="menu" onClick={() => setMenu(open ? 'closing' : 'open')} ref={trigger}
+        >
+          <span className="t-icon-swap" data-state={open ? 'b' : 'a'} aria-hidden="true">
+            <svg className="t-icon" data-icon="a" viewBox="0 0 24 24"><path d="M4 8H20M4 16H20" /></svg>
+            <svg className="t-icon" data-icon="b" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18" /></svg>
+          </span>
+        </button>
+      </div>
+      <nav
+        className={`menu t-dropdown ${menu === 'closed' ? '' : `is-${menu}`}`} id="menu"
+        data-origin="top-right" aria-label="Secciones" inert={!open}
+      >
+        {links}
       </nav>
-      <a className="button t-press" href="#contacto">Hablemos</a>
     </header>
   )
 }
