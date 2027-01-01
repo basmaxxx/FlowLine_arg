@@ -132,6 +132,8 @@ h2 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.05; letter-spacing: -0.
 .bubble { background: var(--ink-soft); border: 1px solid #34445a; border-radius: 12px; padding: 20px 22px; font-size: 18px; }
 .bubble .swap, .bubble .t-text-swap { display: block; }
 .composer .button { justify-self: start; }
+.notice { color: var(--mist); font-size: 15px; }
+.notice a { text-underline-offset: 3px; }
 .ways { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .ways a, .contact footer a { display: inline-block; padding: 10px 0; text-decoration: none; }
 .ways a:hover, .contact footer a:hover { text-decoration: underline; text-underline-offset: 6px; }

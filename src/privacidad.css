@@ -1,0 +1,8 @@
+.legal { max-width: 720px; margin: 0 auto; padding: 32px clamp(18px, 3.4vw, 56px) 96px; }
+.legal h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin-top: 40px; }
+.legal h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; margin-top: 40px; }
+.legal p, .legal ul { margin-top: 12px; }
+.legal ul { display: grid; gap: 12px; padding-left: 20px; list-style: disc; }
+.legal a { color: var(--blue-deep); text-underline-offset: 3px; }
+.legal .back { display: inline-block; padding: 10px 0; }
+.legal .date { color: var(--slate); }

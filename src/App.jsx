@@ -271,6 +271,9 @@ function Contact() {
         <div className="composer">
           <p className="bubble" aria-live="polite"><SwapText text={message} /></p>
           <a className="button big light t-press" href={whatsapp(message)} {...external}>Enviar por WhatsApp</a>
+          <p className="notice">
+            Usamos tus datos para responderte y ofrecerte nuestros servicios. <a href="/privacidad/">Política de privacidad</a>
+          </p>
           <ul className="ways">
             <li><a href={`tel:+${PHONE}`}>{PHONE_LABEL}</a></li>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
@@ -280,6 +283,7 @@ function Contact() {
       <footer>
         <Logo />
         <p>© 2026 Flow Line. Hecho en Argentina.</p>
+        <a href="/privacidad/">Privacidad</a>
         <a href={INSTAGRAM} {...external}>Instagram</a>
         <a href={whatsapp()} {...external}>WhatsApp</a>
       </footer>
